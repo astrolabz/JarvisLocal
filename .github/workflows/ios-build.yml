@@ -1,0 +1,32 @@
+name: iOS Compilation Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-14 # Mac con Xcode aggiornato fornito da GitHub
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Xcode version
+      run: sudo xcode-select -s /Applications/Xcode_15.4.app
+
+    - name: Compile App for Simulator (SPM Target)
+      run: |
+        xcodebuild -scheme JarvisCore \
+                   -destination "platform=iOS Simulator,name=iPhone 14" \
+                   -configuration Debug \
+                   -derivedDataPath build_output \
+                   CODE_SIGNING_ALLOWED=NO
+
+    - name: Upload Build Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: JarvisSimulatorApp
+        path: build_output/Build/Products/Debug-iphonesimulator/
