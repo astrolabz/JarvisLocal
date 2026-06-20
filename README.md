@@ -45,4 +45,7 @@ JarvisLocal/
 │   │   └── LlamaContext.swift    # Ponte Swift-to-C++ per l'inferenza locale
 │   │
 │   └── UI/
-│       └── MainChatView.swift  # Interfaccia grafica di chat e
+│       └── MainChatView.swift  # Interfaccia grafica di chat e configurazione
+│
+├── Package.swift               # Manifest di Swift Package Manager (Definizione Dipendenze)
+└── README.md
